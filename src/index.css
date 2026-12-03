@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: "Space Grotesk", sans-serif;
+  background: #0a0a0a;
+  color: #f3f4f6;
+}
+
+.page-edge-glow {
+  background:
+    radial-gradient(ellipse 30% 110% at 0% 50%, rgba(59, 130, 246, 0.5), rgba(59, 130, 246, 0.16) 45%, transparent 78%),
+    radial-gradient(ellipse 30% 110% at 100% 50%, rgba(147, 51, 234, 0.46), rgba(147, 51, 234, 0.14) 45%, transparent 78%);
+}
+
+@layer utilities {
+  @keyframes blink {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
+  }
+
+  .animate-blink {
+    animation: blink 0.8s step-end infinite;
+  }
+
+  @keyframes loading {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(250%);
+    }
+  }
+
+  .animate-loading-bar {
+    animation: loading 0.8s linear infinite;
+  }
+}
